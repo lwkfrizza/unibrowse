@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>UniBrowse</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(135deg, #172554, #581c87);
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 42px;
+    }
+
+    input {
+      width: 55%;
+      padding: 15px;
+      border: 0;
+      border-radius: 10px 0 0 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 15px 20px;
+      border: 0;
+      border-radius: 0 10px 10px 0;
+      background: #06b6d4;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .card {
+      display: inline-block;
+      width: 180px;
+      margin: 30px 10px;
+      padding: 20px;
+      border-radius: 15px;
+      background: #ffffff22;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      background: #ffffff44;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌐 UniBrowse</h1>
+  <p>Search, play games, listen to music, and explore.</p>
+
+  <form onsubmit="searchWeb(event)">
+    <input id="searchBox" placeholder="Search the web..." required>
+    <button type="submit">Search</button>
+  </form>
+
+  <div class="card" onclick="openSite('https://www.youtube.com')">
+    <h2>🎵 Music</h2>
+    <p>Open YouTube</p>
+  </div>
+
+  <div class="card" onclick="openSite('https://poki.com')">
+    <h2>🎮 Games</h2>
+    <p>Play online games</p>
+  </div>
+
+  <div class="card" onclick="openSite('https://discord.com')">
+    <h2>💬 Chat</h2>
+    <p>Open Discord</p>
+  </div>
+
+  <script>
+    function searchWeb(event) {
+      event.preventDefault();
+      var text = document.getElementById("searchBox").value;
+      window.open(
+        "https://www.google.com/search?q=" + encodeURIComponent(text),
+        "_blank"
+      );
+    }
+
+    function openSite(url) {
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
